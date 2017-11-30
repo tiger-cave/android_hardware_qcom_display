@@ -110,6 +110,8 @@ static void *vsync_loop(void *param)
     if (sched_setscheduler(gettid(), SCHED_FIFO, &sched_param) != 0) {
         ALOGE("Couldn't set SCHED_FIFO for hwc_vsync");
     }
+    setpriority(PRIO_PROCESS, 0, HAL_PRIORITY_URGENT_DISPLAY +
+                android::PRIORITY_MORE_FAVORABLE);
     android_set_rt_ioprio(0, 1);
 
     char vdata[MAX_DATA];
