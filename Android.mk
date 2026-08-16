@@ -19,6 +19,7 @@ endif
 include $(CLEAR_VARS)
 LOCAL_MODULE := display_headers
 LOCAL_EXPORT_C_INCLUDE_DIRS := \
+    $(display_top)/include \
     $(display_top)/libcopybit \
     $(display_top)/libexternal \
     $(display_top)/libgralloc \
